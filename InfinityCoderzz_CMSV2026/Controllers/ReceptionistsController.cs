@@ -56,5 +56,35 @@ namespace InfinityCoderzzz_CMSV2026.Controllers
                 recentPatients
             });
         }
+
+        // GET: api/receptionists/search-patient?keyword=MMR000001
+        [HttpGet("search-patient")]
+        public IActionResult SearchPatient(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                return BadRequest(new
+                {
+                    message = "Please enter MMR Number or Mobile Number"
+                });
+            }
+
+            var patients = _patientService.SearchPatients(keyword);
+
+            if (patients == null || patients.Count == 0)
+            {
+                return Ok(new
+                {
+                    found = false,
+                    message = "Patient not found. Please register new patient."
+                });
+            }
+
+            return Ok(new
+            {
+                found = true,
+                patients
+            });
+        }
     }
 }

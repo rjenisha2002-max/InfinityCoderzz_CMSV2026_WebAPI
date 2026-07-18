@@ -77,8 +77,15 @@ namespace InfinityCoderzzz_CMSV2026.Repositories
             cmd.Parameters.AddWithValue("@DOB", (object?)patient.DOB ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@BloodGroup", (object?)patient.BloodGroup ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@MobileNumber", patient.MobileNumber);
+            cmd.Parameters.AddWithValue("@AadhaarNumber", (object?)patient.AadhaarNumber ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@AlternateMobile", (object?)patient.AlternateMobile ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@Email", (object?)patient.Email ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@Address", (object?)patient.Address ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@City", (object?)patient.City ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@State", (object?)patient.State ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Pincode", (object?)patient.Pincode ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@EmergencyContactName", (object?)patient.EmergencyContactName ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@EmergencyContactRelationship", (object?)patient.EmergencyContactRelationship ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@EmergencyContactNumber", (object?)patient.EmergencyContactNumber ?? DBNull.Value);
 
             SqlParameter outPatientId = new("@PatientId", SqlDbType.Int)
@@ -136,8 +143,15 @@ namespace InfinityCoderzzz_CMSV2026.Repositories
             cmd.Parameters.AddWithValue("@DOB", (object?)patient.DOB ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@BloodGroup", (object?)patient.BloodGroup ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@MobileNumber", patient.MobileNumber);
+            cmd.Parameters.AddWithValue("@AadhaarNumber", (object?)patient.AadhaarNumber ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@AlternateMobile", (object?)patient.AlternateMobile ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@Email", (object?)patient.Email ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@Address", (object?)patient.Address ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@City", (object?)patient.City ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@State", (object?)patient.State ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Pincode", (object?)patient.Pincode ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@EmergencyContactName", (object?)patient.EmergencyContactName ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@EmergencyContactRelationship", (object?)patient.EmergencyContactRelationship ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@EmergencyContactNumber", (object?)patient.EmergencyContactNumber ?? DBNull.Value);
 
             SqlParameter outMessage = new("@Message", SqlDbType.VarChar, 500)
@@ -180,8 +194,15 @@ namespace InfinityCoderzzz_CMSV2026.Repositories
                 DOB = reader["DOB"] != DBNull.Value ? Convert.ToDateTime(reader["DOB"]) : null,
                 BloodGroup = reader["BloodGroup"]?.ToString(),
                 MobileNumber = reader["MobileNumber"]?.ToString(),
+                AadhaarNumber = reader["AadhaarNumber"]?.ToString(),
+                AlternateMobile = reader["AlternateMobile"]?.ToString(),
                 Email = reader["Email"]?.ToString(),
                 Address = reader["Address"]?.ToString(),
+                City = reader["City"]?.ToString(),
+                State = reader["State"]?.ToString(),
+                Pincode = reader["Pincode"]?.ToString(),
+                EmergencyContactName = reader["EmergencyContactName"]?.ToString(),
+                EmergencyContactRelationship = reader["EmergencyContactRelationship"]?.ToString(),
                 EmergencyContactNumber = reader["EmergencyContactNumber"]?.ToString(),
                 RegistrationDate = reader["RegistrationDate"] != DBNull.Value ? Convert.ToDateTime(reader["RegistrationDate"]) : null,
                 IsActive = reader["IsActive"] != DBNull.Value && Convert.ToBoolean(reader["IsActive"])

@@ -26,11 +26,32 @@ namespace InfinityCoderzz_CMSV2026.Models
         [RegularExpression(@"^[6-9][0-9]{9}$", ErrorMessage = "Mobile number must be 10 digits and start with 6, 7, 8, or 9.")]
         public string? MobileNumber { get; set; }
 
+        [RegularExpression(@"^[0-9]{12}$", ErrorMessage = "Aadhaar number must be exactly 12 digits.")]
+        public string? AadhaarNumber { get; set; }
+
+        [RegularExpression(@"^[6-9][0-9]{9}$", ErrorMessage = "Alternate mobile must be 10 digits and start with 6, 7, 8, or 9.")]
+        public string? AlternateMobile { get; set; }
+
         [EmailAddress(ErrorMessage = "Enter a valid email address.")]
         public string? Email { get; set; }
 
         [StringLength(250, ErrorMessage = "Address cannot exceed 250 characters.")]
         public string? Address { get; set; }
+
+        [StringLength(100, ErrorMessage = "City cannot exceed 100 characters.")]
+        public string? City { get; set; }
+
+        [StringLength(100, ErrorMessage = "State cannot exceed 100 characters.")]
+        public string? State { get; set; }
+
+        [RegularExpression(@"^[0-9]{6}$", ErrorMessage = "Pincode must be exactly 6 digits.")]
+        public string? Pincode { get; set; }
+
+        [StringLength(100, ErrorMessage = "Emergency contact name cannot exceed 100 characters.")]
+        public string? EmergencyContactName { get; set; }
+
+        [StringLength(50, ErrorMessage = "Relationship cannot exceed 50 characters.")]
+        public string? EmergencyContactRelationship { get; set; }
 
         [RegularExpression(@"^[6-9][0-9]{9}$", ErrorMessage = "Emergency contact must be 10 digits and start with 6, 7, 8, or 9.")]
         public string? EmergencyContactNumber { get; set; }
